@@ -16,9 +16,12 @@ function fibsRec(n) {
   if (n === 1) return [0];
   if (n === 2) return [0, 1];
 
-  const seq = fibsRec(n - 1);
-  seq.push(seq[seq.length - 1] + seq[seq.length - 2]);
-  return seq;
+  const prev = fibsRec(n - 1);
+  if (prev.length === 1) {
+    return [0, 1];
+  }
+  prev.push(prev[prev.length - 1] + prev[prev.length - 2]);
+  return prev;
 }
 
 console.log('fibs(0):', fibs(0));
